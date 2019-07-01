@@ -1,9 +1,6 @@
-# Adding a New State
+Reggie aims to convert disparate state registration files into an interoperable format: the Universal Voter File Format or UVFF. A UVFF file is a single gzipped csv with one row per voter. Below we outline the specifications for such a file, with the intention that all future additions to Reggie will follow these guidelines and that states which are already included will eventually be updated to be faithful to the guidelines. Deviations from the guidelines among existing states are almost exclusively in how the voter history is encoded and we are actively working to rectify these differences.
 
-While the structure of the registration data vary widely from state to state and may sometimes change format under our feet, a core goal of voteshield is to maintain a stable and well maintained state voter registration data ingestion infrastructure. We will do this by adhering to the following guidelines:
-1. **Support testing for ALL states**
-2. **Find commonalities between file types and avoid duplicated work; each state we add should take less time than the last.**
-3. **Don't plan ahead too much; if it seems excessively difficult or verbose to write state-agnostic code for a part of the pipeline then it probably is not a good idea.**
+# Adding a New State
 
 ## Write Your Configuration (.yaml) File
 The initial configuration step for a new state is composing a `"<state>.yaml"` file. This file contains the particulars of the database tables for that state, including column names and types. Critically it includes a number of fields that are present in every config file:
