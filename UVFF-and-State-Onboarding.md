@@ -84,28 +84,11 @@ The pipeline is separated into two phases: The `process_raw_file` phase, and the
     * Get 2-3 small counties or sample 
 2. get yaml set up:
     * See above for notes
-3 Work on preprocessing: 
-    * Download.py 
-    * Testing via process raw file tests
-4. Work on ingestion
-    * Ingest raw file tests
-5. Populate local database 
-6. Pass all the tests 
-    * For this state
-    * For all states
-7. Front-end integration
-    * Make branch in frontend: `state/<state>`
-        * Generate file in frontend/src/data/ for state (frontend analog to yaml - but this is .js file)
-        * Add state to viewable and uploadable in config.js
-        * If step 8 already done set apiEndpoint to “/”, otherwise use “http://localhost:8000” 
-    * Local hands-on testing
-        * Trend tool
-        * Table
-        * Detail view (upcoming)
-8. Begin processing of full-size files in AWS batch
-    * Process all 
-    * Deal with any new bugs / conflicts with other states
-9. Submit pull request
-10. Merge accepted pull request
-11. Keep an eye on performance of ETL following the merge - usually there are other bugs which appear at this stage (1 week)
+3 Work on processing: 
+    * Add function to Download.py 
+    * Testing on sample files
+4. Test processing of full-size files
+5. Submit pull request
+6. Merge accepted pull request
+7. Keep an eye on performance of ETL following the merge - usually there are other bugs which appear at this stage (1 week)
 
