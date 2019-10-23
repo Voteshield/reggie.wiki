@@ -1,6 +1,10 @@
 Reggie aims to convert disparate state registration files into an interoperable format: the Universal Voter File Format or UVFF. A UVFF file is a single gzipped csv with one row per voter. Below we outline the specifications for such a file, with the intention that all future additions to Reggie will follow these guidelines and that states which are already included will eventually be updated to be faithful to the guidelines. Deviations from the guidelines among existing states are almost exclusively in how the voter history is encoded and we are actively working to rectify these differences.
-
 # Adding a New State
+
+While the structure of the registration data vary widely from state to state and may sometimes change format under our feet, a core goal of voteshield is to maintain a stable and well maintained state voter registration data ingestion infrastructure. We will do this by adhering to the following guidelines:
+1. **Support testing for ALL states**
+2. **Find commonalities between file types and avoid duplicated work; each state we add should take less time than the last.**
+3. **Don't plan ahead too much; if it seems excessively difficult or verbose to write state-agnostic code for a part of the pipeline then it probably is not a good idea.**
 
 ## Write Your Configuration (.yaml) File
 The initial configuration step for a new state is composing a `"<state>.yaml"` file. This file contains the particulars of the database tables for that state, including column names and types. Critically it includes a number of fields that are present in every config file:
@@ -84,11 +88,27 @@ The pipeline is separated into two phases: The `process_raw_file` phase, and the
     * Get 2-3 small counties or sample 
 2. get yaml set up:
     * See above for notes
-3 Work on processing: 
-    * Add function to Download.py 
-    * Testing on sample files
-4. Test processing of full-size files
-5. Submit pull request
-6. Merge accepted pull request
-7. Keep an eye on performance of ETL following the merge - usually there are other bugs which appear at this stage (1 week)
-
+3 Work on preprocessing: 
+    * Download.py 
+    * Testing via process raw file tests
+4. Work on ingestion
+    * Ingest raw file tests
+5. Populate local database 
+6. Pass all the tests 
+    * For this state
+    * For all states
+7. Front-end integration
+    * Make branch in frontend: `state/<state>`
+        * Generate file in frontend/src/data/ for state (frontend analog to yaml - but this is .js file)
+        * Add state to viewable and uploadable in config.js
+        * If step 8 already done set apiEndpoint to “/”, otherwise use “http://localhost:8000” 
+    * Local hands-on testing
+        * Trend tool
+        * Table
+        * Detail view (upcoming)
+8. Begin processing of full-size files in AWS batch
+    * Process all 
+    * Deal with any new bugs / conflicts with other states
+9. Submit pull request
+10. Merge accepted pull request
+11. Keep an eye on performance of ETL following the merge - usually there are other bugs which appear at this stage (1 week)
