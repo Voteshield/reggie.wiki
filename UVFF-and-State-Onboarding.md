@@ -1,4 +1,5 @@
 Reggie aims to convert disparate state registration files into an interoperable format: the Universal Voter File Format or UVFF. A UVFF file is a single gzipped csv with one row per voter. Below we outline the specifications for such a file, with the intention that all future additions to Reggie will follow these guidelines and that states which are already included will eventually be updated to be faithful to the guidelines. Deviations from the guidelines among existing states are almost exclusively in how the voter history is encoded and we are actively working to rectify these differences.
+
 # Adding a New State
 
 While the structure of the registration data vary widely from state to state and may sometimes change format under our feet, a core goal of voteshield is to maintain a stable and well maintained state voter registration data ingestion infrastructure. We will do this by adhering to the following guidelines:
@@ -13,7 +14,6 @@ The initial configuration step for a new state is composing a `"<state>.yaml"` f
   - county_identifier
   - party_identifier
   - birthday_identifier
-  - voter_status
   - voter_id
   - voter_status
   - voter_status_active
@@ -21,7 +21,7 @@ The initial configuration step for a new state is composing a `"<state>.yaml"` f
   - democratic_party
   - republican_party
   - no_party_affiliation
-  - numeric_county: false
+  - numeric_county
 
 which contain column names or values that must be referenced for each state. For example, we must show trend lines for each state by party, therefore how each party is written and the name of the column it resides in must be specified for each state. The best strategy for writing your config file is to have (part of) a raw file open in excel as well as a working config file on hand and adapt it to the relevant state.
 
@@ -40,15 +40,15 @@ which contain column names or values that must be referenced for each state. For
   * if there is any other data specific to each vote in a voter's history, it should be preserved and included in it's own sparse history array, labeled appropriately with whatever kind of data it is, e.g. <data_type>_history
   * Example:
     * sparse_history: [1, 3, 7]
-    * all_history: ['primary_6/10/2016', 'general_2008', 'local_5/4/04']
+    * all_history: ['primary_20161006', 'general_2008', 'local_5/4/04']
     * votetype_history: ['PP', 'A', 'P']
     * party_history: ['R', 'R', 'NP']
     * precinct_history: ['12', '67', '12'] (e.g. maybe this is the precinct where the vote took place
   * These history columns are accompanied by meta data (stored as a json file "meta" along with the processed file) specifying:
     * array_encoding: a dict of election names and properties: index of the sparse array, count (# of voters who voted in this election), date (explicit extracted date in a standard format, YYYY-mm-dd)
-      * e.g. {'general_11/7/2016': {index: 0, count: 59892, date: 2016-11-07}, 'primary_6/10/2016': {index: 1, count: 23882, date: 2016-10-06}, ...}
+      * e.g. {'general_20161107': {index: 0, count: 59892, date: 11/07/2016}, 'primary_20161006': {index: 1, count: 23882, date: 10/06/2016}, ...}
     * array_decoding: a list of the election codes ordered as they are indexed in the sparse arrays
-      * e.g. ['general_11/7/2016', 'primary_6/10/2016', ...]
+      * e.g. ['general20161107', 'primary_20161006', 'general_2008', ...]
 
 * Check that the actual file data matches the status or other codes before putting them in the yaml (e.g. in NY the key file had codes that were never used in the data). You might also need to look beyond the small test files to figure out all the real codes used in the data.
 * Only bother defining a small number of parties, the ones that you might want to look at specifically later.
@@ -78,9 +78,17 @@ Most of the state specific pipeline logic lies in `src/download.py` in the `Prep
 * Use coerce_strings if there are bad encodings in text data (e.g. non utf-8)
 * For particularly large files, you might need to delete temporary files on disk as you go, not wait for clean up at the end.
 
-
 ## The Pipeline
 The pipeline is separated into two phases: The `process_raw_file` phase, and the `insert_processed_file` phase. For every new state, changes may need to be made in any phase, but the objective is to localize the state specific code in the `process_raw_file` section of the pipeline.
+
+## Locale Dictionary
+You will also need to create a json dictionary mapping pretty-printed display names to the text or numeric id of each primary locale in our database.
+
+For example: [ { "name": "Adams", "id": "adams" }, ...] or [ { "name": "Adams", "id": "1" }, ...]
+
+This file needs to be added in 2 locations:
+* frontend repo - "frontend/src/data/<counties/jurisdictions>/<state_abbreviation>.json"
+* backend repo - "Inspector/src/configs/primary_locale_names/<state_name>.json"
 
 ## State Onboarding - Timeline
 1. get test file set up:
