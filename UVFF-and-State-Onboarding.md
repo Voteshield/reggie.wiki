@@ -11,7 +11,8 @@ While the structure of the registration data vary widely from state to state and
 The initial configuration step for a new state is composing a `"<state>.yaml"` file. This file contains the particulars of the database tables for that state, including column names and types. Critically it includes a number of fields that are present in every config file:
 
   - date_format
-  - county_identifier
+  - primary_locale_identifier (this is typically county)
+  - numeric_primary_locale
   - party_identifier
   - birthday_identifier
   - voter_id
@@ -21,7 +22,6 @@ The initial configuration step for a new state is composing a `"<state>.yaml"` f
   - democratic_party
   - republican_party
   - no_party_affiliation
-  - numeric_county
 
 which contain column names or values that must be referenced for each state. For example, we must show trend lines for each state by party, therefore how each party is written and the name of the column it resides in must be specified for each state. The best strategy for writing your config file is to have (part of) a raw file open in excel as well as a working config file on hand and adapt it to the relevant state.
 
