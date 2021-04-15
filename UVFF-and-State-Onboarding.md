@@ -45,7 +45,7 @@ which contain column names or values that must be referenced for each state. For
     * party_history: ['R', 'R', 'NP']
     * precinct_history: ['12', '67', '12'] (e.g. maybe this is the precinct where the vote took place
   * These history columns are accompanied by meta data (stored as a json file "meta" along with the processed file) specifying:
-    * array_encoding: a dict of election names and properties: index of the sparse array, count (# of voters who voted in this election), date (explicit extracted date in a standard format, YYYY-mm-dd)
+    * array_encoding: a dict of election names and properties: index of the sparse array, count (# of voters who voted in this election), date (explicit extracted date in a **standard format, mm/dd/YYYY** - note that this date format is different from the more standard date format YYYY-mm-dd that is expected in all date columns of the processed file, such as birthdate, registration date, etc.)
       * e.g. {'general_20161107': {index: 0, count: 59892, date: 11/07/2016}, 'primary_20161006': {index: 1, count: 23882, date: 10/06/2016}, ...}
     * array_decoding: a list of the election codes ordered as they are indexed in the sparse arrays
       * e.g. ['general20161107', 'primary_20161006', 'general_2008', ...]
